@@ -92,6 +92,10 @@ func main() {
 	// 6. Definir Rutas
 	api := r.Group("/api")
 	{
+		api.GET("/falla", func(c *gin.Context) {
+			panic("Error simulado para probar Sentry en PROD")
+		})
+
 		// --- Rutas Públicas ---
 		api.GET("/products", productHandler.GetAvailable) // Solo productos con stock > 0
 		api.GET("/categories", categoryHandler.GetAll)
